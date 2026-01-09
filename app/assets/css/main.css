@@ -1,0 +1,37 @@
+/* 自定义样式 - @nuxt/ui 会自动处理 Tailwind */
+
+.upload-zone {
+  border-width: 2px;
+  border-style: dashed;
+  border-radius: 0.75rem;
+  padding: 3rem;
+  text-align: center;
+  transition: all 0.2s;
+  border-color: #d1d5db;
+}
+
+.dark .upload-zone {
+  border-color: #374151;
+}
+
+.upload-zone:hover {
+  border-color: var(--ui-primary);
+  background-color: rgba(var(--ui-primary-rgb), 0.05);
+}
+
+.upload-zone.dragging {
+  border-color: var(--ui-primary);
+  background-color: rgba(var(--ui-primary-rgb), 0.1);
+  transform: scale(1.02);
+}
+
+.task-card {
+  border-width: 1px;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  transition: all 0.2s;
+}
+
+.task-card:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
