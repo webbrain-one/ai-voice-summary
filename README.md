@@ -1,14 +1,16 @@
-# 🎙️ AI 语音妙记
+# 🎙️ AI 语音妙记 - 智能会议纪要
 
-基于火山引擎[豆包语音妙记](https://www.volcengine.com/docs/6561/1798094?lang=zh) API 的音频转写工具，支持说话人分离、AI 总结、同步播放。使用 Nuxt 4 构建，完全 Serverless 友好。
+基于火山引擎[豆包语音妙记](https://www.volcengine.com/docs/6561/1798094?lang=zh) API 的音频转写工具，支持说话人分离、AI 总结、同步播放。基于 Nuxt 4 构建，完全隐私安全，零配置开箱即用，Serverless 友好~
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Node](https://img.shields.io/badge/node-%3E%3D20-green.svg)
 ![Docker](https://img.shields.io/badge/docker-ready-blue.svg)
 
+<img src="https://cdn.zaneliu.me/2026/01/dcRE2W.png" style="zoom:50%;" />
+<img src="https://cdn.zaneliu.me/2026/01/3kLfyt.png" style="zoom:50%;" />
+
 ## ✨ 特性
 
-- 🚀 **Serverless 友好** - 后端完全无状态，可部署到 Vercel/Netlify/Cloudflare/Docker
 - 💾 **本地存储** - Token 存储在 localStorage，任务记录存储在 IndexedDB
 - 🔄 **智能轮询** - 自动查询任务状态，页面隐藏时暂停
 - 📥 **音频下载** - 原始音频保存在本地，支持随时下载
