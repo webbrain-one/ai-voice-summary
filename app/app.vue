@@ -3,6 +3,16 @@ import { Clock, HelpCircle, Menu, Settings, Upload, X } from 'lucide-vue-next'
 import OnboardingGuide from '@/components/OnboardingGuide.vue'
 import { Toaster } from '@/components/ui/toast'
 
+useHead({
+  title: '语音妙记 - AI 智能会议纪要',
+  link: [
+    { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+  ],
+  meta: [
+    { name: 'description', content: '上传音频文件，AI 自动转写文字并生成智能总结和会议纪要' },
+  ],
+})
+
 const route = useRoute()
 const onboardingRef = ref<InstanceType<typeof OnboardingGuide> | null>(null)
 const mobileMenuOpen = ref(false)

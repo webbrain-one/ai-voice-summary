@@ -178,7 +178,27 @@ const uniqueSpeakerIds = computed(() => {
 
 // 获取说话人显示名称
 function getSpeakerDisplayName(speakerId: string) {
-  return localTask.value.speakerNames?.[speakerId] || localTask.value.result?.segments?.find(s => s.speaker === speakerId)?.speakerName || speakerId
+  // 优先使用用户自定义名称
+  if (localTask.value.speakerNames?.[speakerId]) {
+    return localTask.value.speakerNames[speakerId]
+  }
+  // 其次使用 API 返回的 speakerName
+  const segmentName = localTask.value.result?.segments?.find(s => s.speaker === speakerId)?.speakerName
+  if (segmentName) {
+    return segmentName
+  }
+  // 最后使用 "说话人 X" 格式
+  const index = uniqueSpeakerIds.value.indexOf(speakerId)
+  return `说话人 ${index + 1}`
+}
+
+// 获取说话人头像文字（有映射名称显示首字，否则显示空）
+function getSpeakerAvatarText(speakerId: string) {
+  const customName = localTask.value.speakerNames?.[speakerId]
+  if (customName) {
+    return customName.charAt(0)
+  }
+  return ''
 }
 
 // 获取说话人颜色
@@ -613,10 +633,11 @@ const renderedSummary = computed(() => {
               <div class="flex-1 min-w-0 space-y-1">
                 <div v-if="seg.speaker" class="flex items-center gap-1.5">
                   <span
-                    class="w-5 h-5 rounded-full flex items-center justify-center shadow-sm"
+                    class="w-5 h-5 rounded-full flex items-center justify-center shadow-sm text-[10px] font-medium text-white"
                     :class="getSpeakerColor(seg.speaker)?.bg"
                   >
-                    <User class="w-3 h-3 text-white" />
+                    <template v-if="getSpeakerAvatarText(seg.speaker)">{{ getSpeakerAvatarText(seg.speaker) }}</template>
+                    <User v-else class="w-3 h-3 text-white" />
                   </span>
                   <span
                     class="text-xs font-medium"
@@ -758,10 +779,11 @@ const renderedSummary = computed(() => {
                       @click="toggleSpeaker(speakerId)"
                     >
                       <span
-                        class="w-5 h-5 rounded-full flex items-center justify-center shrink-0"
+                        class="w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-[10px] font-medium text-white"
                         :class="selectedSpeaker === speakerId ? 'bg-white/25' : `${getSpeakerColor(speakerId)?.bg}`"
                       >
-                        <User class="w-3 h-3 text-white" />
+                        <template v-if="getSpeakerAvatarText(speakerId)">{{ getSpeakerAvatarText(speakerId) }}</template>
+                        <User v-else class="w-3 h-3 text-white" />
                       </span>
                       <span class="max-w-[100px] truncate">{{ getSpeakerDisplayName(speakerId) }}</span>
                       <Popover>
@@ -843,10 +865,11 @@ const renderedSummary = computed(() => {
                     <div class="flex-1 min-w-0 space-y-1">
                       <div v-if="seg.speaker" class="flex items-center gap-1.5">
                         <span
-                          class="w-5 h-5 rounded-full flex items-center justify-center"
+                          class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-medium text-white"
                           :class="getSpeakerColor(seg.speaker)?.bg"
                         >
-                          <User class="w-3 h-3 text-white" />
+                          <template v-if="getSpeakerAvatarText(seg.speaker)">{{ getSpeakerAvatarText(seg.speaker) }}</template>
+                          <User v-else class="w-3 h-3 text-white" />
                         </span>
                         <span class="text-xs font-medium" :class="getSpeakerColor(seg.speaker)?.text">
                           {{ seg.displayName }}
