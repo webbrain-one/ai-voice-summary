@@ -43,6 +43,7 @@ export default defineEventHandler(async (event) => {
   try {
     const response = await $fetch<QueryResponse>(`${apiBase}/query`, {
       method: 'POST',
+      timeout: 30000,
       headers: {
         'X-Api-Access-Key': token,
         'X-Api-App-Key': appId,

@@ -58,7 +58,7 @@ export function useAudioPlayer() {
       return
 
     try {
-      const response = await fetch(task.fileUrl)
+      const response = await fetch(task.fileUrl, { signal: AbortSignal.timeout(30000) })
       if (response.ok) {
         const blob = await response.blob()
         // 更新 task store 中的 audioBlob
